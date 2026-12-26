@@ -452,5 +452,41 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
  });
 })();
 </script>
+
+<script>
+(function(){
+ if(!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const layer=document.createElement('div');
+ layer.id='magic-cursor-layer';
+ layer.setAttribute('aria-hidden','true');
+ document.body.appendChild(layer);
+ const marks=['✦','♡','✧','♥','⋆'];
+ let last=0;
+ function sparkle(x,y,burst){
+  const el=document.createElement('span');
+  el.className='cursor-magic';
+  el.textContent=marks[Math.floor(Math.random()*marks.length)];
+  const spread=burst?44:22;
+  el.style.left=x+'px';
+  el.style.top=y+'px';
+  el.style.fontSize=(burst?12:10)+Math.random()*10+'px';
+  el.style.setProperty('--mx',(-spread/2+Math.random()*spread)+'px');
+  el.style.setProperty('--my',(-spread/2+Math.random()*spread)+'px');
+  layer.appendChild(el);
+  el.addEventListener('animationend',()=>el.remove(),{once:true});
+ }
+ document.addEventListener('mousemove',function(e){
+  const now=performance.now();
+  if(now-last<38) return;
+  last=now;
+  sparkle(e.clientX,e.clientY,false);
+ },{passive:true});
+ document.addEventListener('click',function(e){
+  for(let i=0;i<7;i++) sparkle(e.clientX,e.clientY,true);
+ },{passive:true});
+})();
+</script>
+
 </body>
 </html>
