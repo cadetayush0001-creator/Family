@@ -199,6 +199,13 @@ body.letter-closed #page-content{opacity:0}
 @media(hover:none),(pointer:coarse){#magic-cursor-layer{display:none}}
 @media(prefers-reduced-motion:reduce){#magic-cursor-layer{display:none}}
 
+
+/* Magical cursor trail */
+@keyframes magic-cursor-pop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--magic-x)),calc(-50% + var(--magic-y))) scale(1.35) rotate(55deg)}
+}
 </style>
 </head>
 
@@ -455,36 +462,33 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
 
 <script>
 (function(){
- if(!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const layer=document.createElement('div');
- layer.id='magic-cursor-layer';
- layer.setAttribute('aria-hidden','true');
- document.body.appendChild(layer);
- const marks=['✦','♡','✧','♥','⋆'];
- let last=0;
- function sparkle(x,y,burst){
-  const el=document.createElement('span');
-  el.className='cursor-magic';
-  el.textContent=marks[Math.floor(Math.random()*marks.length)];
-  const spread=burst?44:22;
-  el.style.left=x+'px';
-  el.style.top=y+'px';
-  el.style.fontSize=(burst?12:10)+Math.random()*10+'px';
-  el.style.setProperty('--mx',(-spread/2+Math.random()*spread)+'px');
-  el.style.setProperty('--my',(-spread/2+Math.random()*spread)+'px');
-  layer.appendChild(el);
-  el.addEventListener('animationend',()=>el.remove(),{once:true});
- }
- document.addEventListener('mousemove',function(e){
-  const now=performance.now();
-  if(now-last<38) return;
-  last=now;
-  sparkle(e.clientX,e.clientY,false);
- },{passive:true});
- document.addEventListener('click',function(e){
-  for(let i=0;i<7;i++) sparkle(e.clientX,e.clientY,true);
- },{passive:true});
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  const layer=document.createElement('div');
+  layer.id='magic-cursor-layer';
+  layer.setAttribute('aria-hidden','true');
+  layer.style.cssText='position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;';
+  document.body.appendChild(layer);
+  const symbols=['✦','♡','✧','♥','✨'];
+  let last=0;
+  function makeSparkle(x,y,big){
+    const s=document.createElement('span');
+    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;display:block;color:#c56f91;font-size:'+(big?18:12+Math.random()*9)+'px;line-height:1;text-shadow:0 0 8px #e8a8bf,0 0 16px #d98ca9;transform:translate(-50%,-50%);animation:magic-cursor-pop .8s ease-out forwards;';
+    s.style.setProperty('--magic-x',(-35+Math.random()*70)+'px');
+    s.style.setProperty('--magic-y',(-35+Math.random()*70)+'px');
+    layer.appendChild(s);
+    window.setTimeout(()=>s.remove(),850);
+  }
+  document.addEventListener('pointermove',function(e){
+    const now=Date.now();
+    if(now-last<35) return;
+    last=now;
+    makeSparkle(e.clientX,e.clientY,false);
+  },{passive:true});
+  document.addEventListener('click',function(e){
+    for(let i=0;i<9;i++) makeSparkle(e.clientX,e.clientY,true);
+  },{passive:true});
 })();
 </script>
 
