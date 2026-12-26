@@ -5,81 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apna Parivaar ❤️</title>
 
-<style>
+<style> 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- font-family:Georgia,serif;
- background:#fff8f1;
- color:#49332d;
- line-height:1.8;
+ font-family:'DM Sans',sans-serif;
+ background:#fffaf7;color:#55434a;line-height:1.85;
 }
 .hero{
- min-height:90vh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:30px;
- background:linear-gradient(135deg,#f8dfd6,#fff5e8,#efd5c7);
+ min-height:88vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:40px 24px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 15% 20%,#f9dce2 0,transparent 32%),
+ radial-gradient(circle at 85% 80%,#e9d9eb 0,transparent 34%),
+ linear-gradient(135deg,#fff3ed,#f8e9e8 52%,#f3e9f4);
 }
-.hero h1{font-size:clamp(45px,8vw,75px);color:#80534b}
-.hero p{font-size:19px;max-width:650px;margin:20px auto}
-.heart{color:#c66d78;font-size:35px}
+.hero:before,.hero:after{content:'♡';position:absolute;color:#c58b9b;opacity:.2;font-size:170px;font-family:Georgia}
+.hero:before{top:5%;left:5%;transform:rotate(-18deg)}
+.hero:after{right:6%;bottom:2%;transform:rotate(18deg)}
+.hero>div{position:relative;z-index:1;max-width:760px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,82px);line-height:1.15;color:#795568;letter-spacing:.3px}
+.hero p{font-size:18px;max-width:650px;margin:22px auto;color:#755f6b}
+.hero p:first-child{font-size:12px;letter-spacing:4px;font-weight:600;color:#a16e83}
+.heart{color:#c47b91;font-size:34px}
 nav{
- position:sticky;top:0;background:#fffaf4;
- padding:15px;text-align:center;z-index:10;
- border-bottom:1px solid #ead8cd;
+ position:sticky;top:0;background:rgba(255,250,247,.94);backdrop-filter:blur(12px);
+ padding:16px 10px;text-align:center;z-index:10;border-bottom:1px solid #f0dfe3;
+ box-shadow:0 5px 18px #7755680b;
 }
-nav a{
- margin:10px;color:#80534b;
- text-decoration:none;font-size:13px;
-}
-section{padding:75px 20px}
-.container{max-width:1050px;margin:auto}
-h2{text-align:center;font-size:38px;color:#80534b;margin-bottom:20px}
-.subtitle{text-align:center;color:#94766b;margin-bottom:35px}
+nav a{margin:0 12px;color:#805d70;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:1.2px}
+nav a:hover{color:#bd7189}
+section{padding:82px 20px}
+.container{max-width:1100px;margin:auto}
+h2{text-align:center;font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);font-weight:600;color:#805d70;margin-bottom:16px}
+.subtitle{text-align:center;color:#9a7c89;margin-bottom:38px;font-size:15px}
 .photo{
- background:white;padding:12px;
- max-width:950px;margin:30px auto;
- box-shadow:0 10px 35px #0001;
+ background:#fff;padding:14px;max-width:950px;margin:32px auto;
+ border:1px solid #f0e1e4;border-radius:18px;
+ box-shadow:0 18px 55px #77556816;
 }
-.photo img{width:100%;max-width:400px;margin:0 auto;display:block}
-.caption{text-align:center;padding:15px;font-style:italic}
+.photo img{width:100%;max-width:400px;margin:0 auto;display:block;border-radius:10px}
+.caption{text-align:center;padding:18px 12px 8px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#986c7e}
 .message{
- background:#f3e4dc;text-align:center;
- padding:50px 25px;
+ background:linear-gradient(135deg,#f8e9ec,#f4edf5);text-align:center;padding:68px 25px;
+ border-top:1px solid #f0dfe5;border-bottom:1px solid #f0dfe5;
 }
-.message p{max-width:750px;margin:18px auto;font-size:19px}
-.cards{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:18px;margin-top:35px;
-}
+.message p{max-width:790px;margin:20px auto;font-size:17px;color:#695560}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:38px}
 .card{
- background:white;padding:24px 12px;
- text-align:center;border:1px solid #eadbd0;
- border-radius:8px;
+ background:linear-gradient(160deg,#fff 0%,#fff9f8 100%);padding:25px 13px;
+ text-align:center;border:1px solid #efdee3;border-radius:15px;
+ box-shadow:0 8px 24px #7955680c;transition:transform .25s,box-shadow .25s;
 }
-.card h3{color:#a66c68;font-size:25px}
-.card p{font-size:15px;margin-top:10px;color:#78645b}
-.symbol{font-size:30px;color:#c69b62}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 32px #7955681b}
+.card h3{font-family:'Playfair Display',serif;color:#98677d;font-size:24px;font-weight:600}
+.card p{font-size:14px;margin-top:12px;color:#786570;line-height:1.8}
+.symbol{font-size:29px;color:#c18b9b;margin-bottom:5px}
 .papa{
- background:#634941;color:#fff8f1;text-align:center;
+ background:linear-gradient(145deg,#594653,#71576a 55%,#806478);
+ color:#fff8f4;text-align:center;position:relative;overflow:hidden;
 }
-.papa h2{color:#f5d9c9}
-.papa p{max-width:750px;margin:20px auto;font-size:19px}
-.signature{font-style:italic;color:#f4cdb7}
-footer{text-align:center;padding:35px;background:#f4e6dc}
-@media(max-width:900px){
- .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+.papa h2{color:#fff0f0}
+.papa p{max-width:780px;margin:22px auto;font-size:17px;color:#f8e9ed}
+.signature{font-family:'Playfair Display',serif;font-style:italic;color:#f6d5df!important;font-size:18px!important}
+footer{text-align:center;padding:38px 20px;background:#f7e9e9;color:#856777}
+footer p{font-size:14px}
+footer .heart{font-size:28px;margin-bottom:5px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
- nav a{margin:5px;font-size:11px}
- section{padding:55px 16px}
+ nav a{margin:5px 7px;font-size:10px;letter-spacing:.6px}
+ section{padding:58px 16px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .card{padding:20px 10px}
  .card h3{font-size:21px}
+ .card p{font-size:13px}
+ .hero{min-height:78vh}
+ .hero p{font-size:16px}
+ .message p,.papa p{font-size:15px}
 }
 </style>
 </head>
