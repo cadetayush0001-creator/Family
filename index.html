@@ -151,7 +151,8 @@ body.letter-closed #page-content{opacity:0}
   <p class="letter-note">Is lifaafe mein chhupa hai Akshadeep ke dil ka pyaar, apne poore parivaar ke naam.</p>
   <div class="envelope" id="envelope"><div class="letter-paper">Mere Apno Ke Naam ♡</div></div>
   <p class="letter-note">♡ Ek chhota sa surprise aap sab ke liye ♡</p>
- </div>
+   <button class="open-letter" id="open-letter" type="button">Khat kholo ❤️</button>
+  </div>
 </div>
 <div id="page-content">
 <div id="heart-sky" aria-hidden="true"></div>
@@ -316,16 +317,18 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
 (function(){
  const cover=document.getElementById("welcome-letter");
  const envelope=document.getElementById("envelope");
- if(!cover) return;
- function reveal(){
+ const button=document.getElementById("open-letter");
+ if(!cover || !button) return;
+ button.addEventListener("click",function(){
+  button.disabled=true;
+  button.textContent="Khat khul raha hai... ❤️";
   if(envelope) envelope.classList.add("opening");
   window.setTimeout(function(){
    cover.classList.add("closed");
    document.body.classList.remove("letter-closed");
    window.setTimeout(function(){cover.style.display="none";},900);
   },1250);
- }
- window.setTimeout(reveal,2400);
+ });
 })();
 </script>
 </body>
