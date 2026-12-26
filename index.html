@@ -85,17 +85,16 @@ footer .heart{font-size:28px;margin-bottom:5px}
 }
 
 /* Floating hearts across the page */
-#heart-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
-.floating-heart{position:absolute;bottom:-50px;color:#d9829b;opacity:0;
- font-family:Georgia,serif;line-height:1;filter:drop-shadow(0 2px 5px #c77d9230);
- animation:heart-float var(--duration) ease-in forwards}
+#heart-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
+.floating-heart{position:absolute;bottom:-45px;color:#d66f91;opacity:0;
+ font-family:Georgia,serif;line-height:1;text-shadow:0 2px 8px #c77d9255;
+ animation:heart-float var(--duration) linear forwards;will-change:transform,opacity}
 @keyframes heart-float{
- 0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.65);opacity:0}
- 12%{opacity:.7}
- 75%{opacity:.48}
- 100%{transform:translate3d(var(--drift),-110vh,0) rotate(22deg) scale(1.15);opacity:0}
+ 0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}
+ 8%{opacity:.92}
+ 78%{opacity:.78}
+ 100%{transform:translate3d(var(--drift),-115vh,0) rotate(25deg) scale(1.2);opacity:0}
 }
-@media(prefers-reduced-motion:reduce){.floating-heart{animation:none!important;display:none}}
 
 </style>
 </head>
@@ -241,7 +240,7 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
 <script>
 (function(){
  const sky=document.getElementById('heart-sky');
- if(!sky || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(!sky) return;
  const symbols=['♥','♡','❤'];
  function makeHeart(){
    const heart=document.createElement('span');
@@ -254,8 +253,8 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
    sky.appendChild(heart);
    heart.addEventListener('animationend',()=>heart.remove(),{once:true});
  }
- for(let i=0;i<18;i++) setTimeout(makeHeart,i*260);
- setInterval(makeHeart,650);
+ for(let i=0;i<24;i++) setTimeout(makeHeart,i*180);
+ setInterval(makeHeart,420);
 })();
 </script>
 </body>
