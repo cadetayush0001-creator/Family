@@ -124,6 +124,22 @@ body.letter-closed{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.envelope{animation:envelope-arrive 1s ease both}
  @keyframes envelope-arrive{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}}
 
+
+/* Reliable full-screen letter intro */
+body.letter-closed{overflow:hidden!important}
+#welcome-letter{position:fixed!important;inset:0!important;z-index:999999!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ background:linear-gradient(135deg,#fff5f2,#f7e5ed 55%,#eee5f4)!important;
+ transition:opacity .8s ease,visibility .8s ease}
+#welcome-letter.closed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.envelope{perspective:900px}
+.envelope:before{transform-origin:top center;transition:transform .9s ease;z-index:4;clip-path:polygon(0 0,100% 0,50% 58%)}
+.envelope.opening:before{transform:rotateX(180deg)}
+.letter-paper{transition:transform .9s ease;z-index:2}
+.envelope.opening .letter-paper{transform:translateY(-95px)}
+#page-content{transition:opacity .8s ease}
+body.letter-closed #page-content{opacity:0}
+
 </style>
 </head>
 
@@ -133,8 +149,8 @@ body.letter-closed{overflow:hidden}
   <div class="letter-kicker">EK CHHOTA SA PAIGAAM</div>
   <h1>Aapke liye, dil se ❤️</h1>
   <p class="letter-note">Is lifaafe mein chhupa hai Akshadeep ke dil ka pyaar, apne poore parivaar ke naam.</p>
-  <div class="envelope"><div class="letter-paper">Mere Apno Ke Naam ♡</div></div>
-  <button class="open-letter" id="open-letter" type="button">Khat kholo ❤️</button>
+  <div class="envelope" id="envelope"><div class="letter-paper">Mere Apno Ke Naam ♡</div></div>
+  <p class="letter-note">♡ Ek chhota sa surprise aap sab ke liye ♡</p>
  </div>
 </div>
 <div id="page-content">
@@ -299,13 +315,17 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
 <script>
 (function(){
  const cover=document.getElementById("welcome-letter");
- const open=document.getElementById("open-letter");
- if(!cover||!open) return;
- open.addEventListener("click",function(){
-  cover.classList.add("closed");
-  document.body.classList.remove("letter-closed");
-  window.setTimeout(function(){cover.style.display="none";},950);
- });
+ const envelope=document.getElementById("envelope");
+ if(!cover) return;
+ function reveal(){
+  if(envelope) envelope.classList.add("opening");
+  window.setTimeout(function(){
+   cover.classList.add("closed");
+   document.body.classList.remove("letter-closed");
+   window.setTimeout(function(){cover.style.display="none";},900);
+  },1250);
+ }
+ window.setTimeout(reveal,2400);
 })();
 </script>
 </body>
