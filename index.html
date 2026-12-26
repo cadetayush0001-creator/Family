@@ -185,6 +185,20 @@ body.letter-closed #page-content{opacity:0}
  .letter-inner,.envelope,.open-letter,.intro-sparkle,#page-content.site-enter .hero>div{animation:none!important}
  .reveal-on-scroll{opacity:1;transform:none;transition:none}
 }
+
+/* Magical cursor: soft sparkle trail and heart burst */
+#magic-cursor-layer{position:fixed;inset:0;z-index:1000000;pointer-events:none;overflow:hidden}
+.cursor-magic{position:fixed;left:0;top:0;line-height:1;pointer-events:none;
+ color:#c87998;text-shadow:0 2px 10px #d98ca966;
+ animation:cursor-magic-fade 850ms ease-out forwards;will-change:transform,opacity}
+@keyframes cursor-magic-fade{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-15deg)}
+ 18%{opacity:.95}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) scale(1.15) rotate(35deg)}
+}
+@media(hover:none),(pointer:coarse){#magic-cursor-layer{display:none}}
+@media(prefers-reduced-motion:reduce){#magic-cursor-layer{display:none}}
+
 </style>
 </head>
 
