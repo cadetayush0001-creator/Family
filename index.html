@@ -80,10 +80,13 @@ footer .heart{font-size:28px;margin-bottom:5px}
 .closing-note h2{margin:12px auto 14px}
 .closing-note p{max-width:650px;margin:10px auto;color:#765f6d;font-size:16px}
 .closing-envelope{position:relative;width:min(260px,78vw);height:150px;margin:34px auto 18px;
- border-radius:10px;background:linear-gradient(145deg,#e7b8c8,#d99caf);box-shadow:0 16px 36px #81566b28;overflow:hidden}
-.closing-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#f3d3dc 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#f7dfe5 50%) right/50% 100% no-repeat}
-.closing-envelope:after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff7f5;color:#bd718d;font-size:21px;box-shadow:0 4px 12px #8c596b30}
+ border-radius:10px;background:linear-gradient(145deg,#e7b8c8,#d99caf);box-shadow:0 16px 36px #81566b28;overflow:hidden;perspective:800px;cursor:pointer;outline-offset:6px}
+.closing-envelope:before{content:"";position:absolute;inset:0 0 auto;height:76%;z-index:3;background:linear-gradient(135deg,#f7dfe5,#eabfce);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0deg);transition:transform .75s ease}
+.closing-envelope:after{content:"♥";position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff7f5;color:#bd718d;font-size:21px;box-shadow:0 4px 12px #8c596b30;transition:opacity .25s ease}
+.closing-envelope.opening:before{transform:rotateX(180deg)}
+.closing-envelope.opening:after{opacity:0}
+.closing-envelope:focus-visible{outline:2px solid #98677d}
 .closing-note.reveal-on-scroll{opacity:1!important;transform:none!important;visibility:visible!important}
 .closing-sign{font-family:'Playfair Display',serif!important;font-size:21px!important;font-style:italic;color:#98677d!important;margin-top:18px!important}
 .closing-hearts{font-size:23px;letter-spacing:8px;color:#c47b91;margin-top:12px}
@@ -338,12 +341,32 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
   <p>Agar aap yahan tak padh rahe ho, toh bas itna kehna hai — thank you meri zindagi ka hissa hone ke liye. Aap sab meri sabse khoobsurat blessing ho.</p>
   <p>Chahe waqt badle, din badlein ya hum sab apni-apni duniya mein busy ho jaayein, please ek doosre ka haath kabhi mat chhodna. Hamesha saath rehna, haste rehna aur ek doosre se pyaar karte rehna.</p>
   <p>Ab is pyaare se khat ko yahin band karte hain... par yaad rakhna, ismein likha har lafz aur har pyaar hamesha aap sabke saath rahega. ❤️</p>
-  <div class="closing-envelope" aria-label="A closed envelope with a heart seal"></div>
+  <div class="closing-envelope" role="button" tabindex="0" aria-label="Open the final love letter"></div>
   <p class="closing-sign">Love you all, my forever favourite family. ❤️</p>
   <div class="closing-hearts">♡ ♥ ♡</div>
   <p>With all my love,<br><strong>Akshadeep</strong></p>
  </div>
 </section>
+
+<script>
+(function(){
+ const finalEnvelope=document.querySelector(".closing-envelope");
+ if(!finalEnvelope) return;
+ let closeTimer;
+ function openAndCloseFinalLetter(){
+  window.clearTimeout(closeTimer);
+  finalEnvelope.classList.add("opening");
+  finalEnvelope.setAttribute("aria-label","The final love letter is opening");
+  closeTimer=window.setTimeout(function(){
+   finalEnvelope.classList.remove("opening");
+   finalEnvelope.setAttribute("aria-label","Open the final love letter");
+  },2600);
+ }
+ finalEnvelope.addEventListener("click",openAndCloseFinalLetter);
+ finalEnvelope.addEventListener("keydown",function(event){
+  if(event.key==="Enter" || event.key===" "){event.preventDefault();openAndCloseFinalLetter();}
+ });
+})();
 
 <script>
 (function(){
