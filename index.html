@@ -80,10 +80,13 @@ footer .heart{font-size:28px;margin-bottom:5px}
 .closing-note h2{margin:12px auto 14px}
 .closing-note p{max-width:650px;margin:10px auto;color:#765f6d;font-size:16px}
 .closing-envelope{position:relative;width:min(260px,78vw);height:150px;margin:34px auto 18px;
- border-radius:10px;background:linear-gradient(145deg,#e7b8c8,#d99caf);box-shadow:0 16px 36px #81566b28;overflow:hidden;perspective:800px;cursor:pointer;outline-offset:6px}
+ border-radius:10px;background:linear-gradient(145deg,#e7b8c8,#d99caf);box-shadow:0 16px 36px #81566b28;overflow:visible;perspective:900px;cursor:pointer;outline-offset:6px}
 .closing-envelope:before{content:"";position:absolute;inset:0 0 auto;height:76%;z-index:3;background:linear-gradient(135deg,#f7dfe5,#eabfce);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0deg);transition:transform .75s ease}
 .closing-envelope:after{content:"♥";position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff7f5;color:#bd718d;font-size:21px;box-shadow:0 4px 12px #8c596b30;transition:opacity .25s ease}
+.closing-letter-paper{position:absolute;z-index:2;left:9%;right:9%;bottom:12px;height:105px;border-radius:7px;background:#fffaf7;color:#98677d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 17px Georgia,serif;box-shadow:0 4px 15px #81566b25;transform:translateY(0);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.closing-letter-paper span{font-size:22px;color:#bd718d;margin-top:4px}
+.closing-envelope.opening .closing-letter-paper{transform:translateY(-82px)}
 .closing-envelope.opening:before{transform:rotateX(180deg)}
 .closing-envelope.opening:after{opacity:0}
 .closing-envelope:focus-visible{outline:2px solid #98677d}
@@ -196,8 +199,8 @@ body.letter-closed #page-content{opacity:0}
    <button class="open-letter" id="open-letter" type="button">Khat kholo ❤️</button>
   </div>
 </div>
-<div id="page-content">
 <div id="heart-sky" aria-hidden="true"></div>
+<div id="page-content">
 
 <header class="hero">
 <div>
@@ -341,7 +344,7 @@ Aapka aashirvaad hamesha is parivaar ke saath rahe.
   <p>Agar aap yahan tak padh rahe ho, toh bas itna kehna hai — thank you meri zindagi ka hissa hone ke liye. Aap sab meri sabse khoobsurat blessing ho.</p>
   <p>Chahe waqt badle, din badlein ya hum sab apni-apni duniya mein busy ho jaayein, please ek doosre ka haath kabhi mat chhodna. Hamesha saath rehna, haste rehna aur ek doosre se pyaar karte rehna.</p>
   <p>Ab is pyaare se khat ko yahin band karte hain... par yaad rakhna, ismein likha har lafz aur har pyaar hamesha aap sabke saath rahega. ❤️</p>
-  <div class="closing-envelope" role="button" tabindex="0" aria-label="Open the final love letter"></div>
+  <div class="closing-envelope" role="button" tabindex="0" aria-label="Open the final love letter"><div class="closing-letter-paper">Mere apno ke naam<br><span>♥</span></div></div>
   <p class="closing-sign">Love you all, my forever favourite family. ❤️</p>
   <div class="closing-hearts">♡ ♥ ♡</div>
   <p>With all my love,<br><strong>Akshadeep</strong></p>
